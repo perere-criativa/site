@@ -1,16 +1,36 @@
 <!DOCTYPE html>
 
-<html lang="pt">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pererê Criativa</title>
+    <title>Pererê Criativa | Produtora de foto, áudio, vídeo e web</title>
+    <meta name="description"
+        content="A Pererê Criativa é uma produtora de fotografia, audiovisual, jornalismo, consultoria e desenvolvimento web.">
+    <meta name="theme-color" content="#ff0000">
+    <link rel="canonical" href="https://pererecriativa.com.br/">
+
+    <!-- Compartilhamento (WhatsApp, Instagram, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Pererê Criativa">
+    <meta property="og:title" content="Pererê Criativa">
+    <meta property="og:description" content="Uma produtora de muitas coisas: foto, áudio, vídeo, jornalismo, consultoria e web.">
+    <meta property="og:url" content="https://pererecriativa.com.br/">
+    <meta property="og:image" content="https://pererecriativa.com.br/midia/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="midia/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="midia/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="midia/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bangers&family=Barriecito&family=Geo:ital@0;1&family=Share+Tech&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&family=Bangers&family=Barriecito&family=Geo:ital@0;1&family=Share+Tech&display=swap"
         rel="stylesheet">
 
 
@@ -21,7 +41,9 @@
 <body>
 
     <!-- Elemento fixo com texturas -->
-    <div id="textura-fixa"></div>
+    <div id="textura-fixa" aria-hidden="true"></div>
+
+    <main>
 
     <!-- Intro -->
     <section class="inicio" id="inicio">
@@ -37,7 +59,7 @@
             </div>
 
             <div class="lado_direito noMeio">
-                <img loading="eager" src="/midia/logo fundo transparente.svg" alt="" class="logo_1">
+                <img loading="eager" src="midia/logo.svg" alt="Pererê Criativa" class="logo_1" width="496" height="327">
 
             </div>
         </div>
@@ -60,7 +82,7 @@
             <div class="lado_direito noMeio spacado">
                 <h2>
                     A Pererê Criativa é uma produtora fundada em 2026 por <a href="https://www.giovanisella.com.br"
-                        target="_blank">Giovani Sella</a>.
+                        target="_blank" rel="noopener">Giovani Sella</a>.
                 </h2>
 
                 <h2>
@@ -134,71 +156,271 @@
             </div>
 
             <div class="lado_direito noMeio spacado">
-                <h2>
-                    Site em construção. Logo as fotos estarão disponíveis aqui.
-                </h2>
-                <h2>
-                    Veja algumas produções aqui: <a href="https://www.giovanisella.com.br" target="_blank">Giovani
-                        Sella</a>.
-                </h2>
-                <!-- 
-                <div class="galeria-secao">
-                    <h2>Estúdio e Campanhas</h2>
 
-
-                    <div class="controles-galeria">
-                        <button class="prev">←</button>
-                        <button class="next">→</button>
-                    </div>
-                    <div class="gallery">
-                        <div class="gallery-item active">
-                            <img loading="eager"
-                                src="https://drive.google.com/file/d/1406xx99EweDE6_fYvugiMb5ku8O7VQXi/view" alt="Estúdio e Campanhas - Imagem 1">
-                        </div>
-                        <div class="gallery-item">
-                            <img loading="eager"
-                                src="https://drive.google.com/file/d/1406xx99EweDE6_fYvugiMb5ku8O7VQXi/view" alt="Estúdio e Campanhas - Imagem 2">
-                        </div>
-                    </div>
+                <!-- Para adicionar fotos: copie um .foto-card e troque imagens, alt, legenda e data-categorias
+                     (estudio, externo, fotojornalismo, eventos; separe por espaço se tiver mais de uma).
+                     Filtros sem nenhuma foto somem sozinhos. -->
+                <div class="filtros" role="group" aria-label="Filtrar fotos por categoria">
+                    <button class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+                    <button class="filtro" data-filtro="estudio" aria-pressed="false">Ensaio de estúdio</button>
+                    <button class="filtro" data-filtro="externo" aria-pressed="false">Ensaio externo</button>
+                    <button class="filtro" data-filtro="fotojornalismo" aria-pressed="false">Fotojornalismo</button>
+                    <button class="filtro" data-filtro="eventos" aria-pressed="false">Cobertura de eventos</button>
                 </div>
 
-                <div class="galeria-secao">
-                    <h2>Fotojornalismo</h2>
-                    <div class="controles-galeria">
-                        <button class="prev">←</button>
-                        <button class="next">→</button>
-                    </div>
-                    <div class="gallery">
-                        <div class="gallery-item active">
-                            <img loading="eager"
-                                src="https://picsum.photos/800/600?random=3" alt="Fotojornalismo - Imagem 1">
-                        </div>
-                        <div class="gallery-item">
-                            <img loading="eager"
-                                src="https://picsum.photos/800/600?random=4" alt="Fotojornalismo - Imagem 2">
-                        </div>
-                    </div>
+                <div class="fotos-grade">
+                    <figure class="foto-card" data-categorias="estudio">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Regiane Ribeiro">
+                            <img loading="lazy" src="midia/fotos/regiane-ribeiro-01-800.jpg" data-grande="midia/fotos/regiane-ribeiro-01.jpg"
+                                width="640" height="800" alt="Mulher de camisa azul sorri sentada em uma cadeira de madeira em fundo cinza de estúdio">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Regiane Ribeiro</span>
+                            <span class="foto-tags">Ensaio de estúdio · Março de 2025</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="externo">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Rego · skate">
+                            <img loading="lazy" src="midia/fotos/skate-rego-01-800.jpg" data-grande="midia/fotos/skate-rego-01.jpg"
+                                width="534" height="800" alt="Skatista de camiseta vermelha desliza em um corrimão na pista">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Rego · skate</span>
+                            <span class="foto-tags">Ensaio externo</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="eventos">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Encontro SAEE">
+                            <img loading="lazy" src="midia/fotos/encontro-saee-01-800.jpg" data-grande="midia/fotos/encontro-saee-01.jpg"
+                                width="800" height="534" alt="Participante sorri enquanto segura uma peça de argila durante atividade do encontro">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Encontro SAEE</span>
+                            <span class="foto-tags">Cobertura de eventos</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="estudio">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Rodrigo Matana">
+                            <img loading="lazy" src="midia/fotos/rodrigo-matana-01-800.jpg" data-grande="midia/fotos/rodrigo-matana-01.jpg"
+                                width="640" height="800" alt="Retrato em preto e branco de homem sentado ao contrário em uma cadeira, de braços cruzados, em fundo cinza">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Rodrigo Matana</span>
+                            <span class="foto-tags">Ensaio de estúdio · Março de 2025</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="externo">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Graciele e Trovão">
+                            <img loading="lazy" src="midia/fotos/graciele-trovao-01-800.jpg" data-grande="midia/fotos/graciele-trovao-01.jpg"
+                                width="800" height="534" alt="Homem de terno sorri em frente a um prédio com estrutura de madeira">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Graciele e Trovão</span>
+                            <span class="foto-tags">Ensaio externo · Junho de 2024</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="eventos">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Formatura Guarda Mirim">
+                            <img loading="lazy" src="midia/fotos/formatura-guarda-mirim-01-800.jpg" data-grande="midia/fotos/formatura-guarda-mirim-01.jpg"
+                                width="600" height="800" alt="Paraninfo de beca discursa no púlpito da formatura">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Formatura Guarda Mirim</span>
+                            <span class="foto-tags">Cobertura de eventos · Técnico em Administração 2023</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="externo">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Rego · skate">
+                            <img loading="lazy" src="midia/fotos/skate-rego-04-800.jpg" data-grande="midia/fotos/skate-rego-04.jpg"
+                                width="534" height="800" alt="Skatista salta com o skate no ar em uma rua arborizada">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Rego · skate</span>
+                            <span class="foto-tags">Ensaio externo</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="fotojornalismo">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Bombeiros em ocorrência">
+                            <img loading="lazy" src="midia/fotos/bombeiros-01-800.jpg" data-grande="midia/fotos/bombeiros-01.jpg"
+                                width="800" height="450" alt="Bombeiros equipados entram em um prédio à noite">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Bombeiros em ocorrência</span>
+                            <span class="foto-tags">Fotojornalismo</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="estudio">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Regiane Ribeiro">
+                            <img loading="lazy" src="midia/fotos/regiane-ribeiro-02-800.jpg" data-grande="midia/fotos/regiane-ribeiro-02.jpg"
+                                width="640" height="800" alt="Mulher de blazer preto posa de braços cruzados em fundo cinza de estúdio">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Regiane Ribeiro</span>
+                            <span class="foto-tags">Ensaio de estúdio · Março de 2025</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="externo">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Graciele e Trovão">
+                            <img loading="lazy" src="midia/fotos/graciele-trovao-02-800.jpg" data-grande="midia/fotos/graciele-trovao-02.jpg"
+                                width="534" height="800" alt="Mulher e homem de terno descem uma escadaria com colunas">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Graciele e Trovão</span>
+                            <span class="foto-tags">Ensaio externo · Junho de 2024</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="eventos">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Formatura Guarda Mirim">
+                            <img loading="lazy" src="midia/fotos/formatura-guarda-mirim-03-800.jpg" data-grande="midia/fotos/formatura-guarda-mirim-03.jpg"
+                                width="800" height="534" alt="Turma de formandos de beca posa no palco">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Formatura Guarda Mirim</span>
+                            <span class="foto-tags">Cobertura de eventos · Técnico em Administração 2023</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="estudio">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Rodrigo Matana">
+                            <img loading="lazy" src="midia/fotos/rodrigo-matana-03-800.jpg" data-grande="midia/fotos/rodrigo-matana-03.jpg"
+                                width="640" height="800" alt="Retrato de homem com a mão apoiada na têmpora, em fundo cinza">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Rodrigo Matana</span>
+                            <span class="foto-tags">Ensaio de estúdio · Março de 2025</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="externo">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Rego · skate">
+                            <img loading="lazy" src="midia/fotos/skate-rego-03-800.jpg" data-grande="midia/fotos/skate-rego-03.jpg"
+                                width="800" height="800" alt="Skatista de camiseta vermelha faz manobra na borda de um obstáculo">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Rego · skate</span>
+                            <span class="foto-tags">Ensaio externo</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="eventos">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Encontro SAEE">
+                            <img loading="lazy" src="midia/fotos/encontro-saee-02-800.jpg" data-grande="midia/fotos/encontro-saee-02.jpg"
+                                width="800" height="534" alt="Participante de tranças observa uma peça de argila nas mãos">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Encontro SAEE</span>
+                            <span class="foto-tags">Cobertura de eventos</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="externo">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Graciele e Trovão">
+                            <img loading="lazy" src="midia/fotos/graciele-trovao-03-800.jpg" data-grande="midia/fotos/graciele-trovao-03.jpg"
+                                width="534" height="800" alt="Mulher de casaco claro e homem de terno posam lado a lado em frente a um prédio">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Graciele e Trovão</span>
+                            <span class="foto-tags">Ensaio externo · Junho de 2024</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="estudio">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Rodrigo Botelho e Queila">
+                            <img loading="lazy" src="midia/fotos/rodrigo-botelho-queila-01-800.jpg" data-grande="midia/fotos/rodrigo-botelho-queila-01.jpg"
+                                width="800" height="534" alt="Homem e mulher conversam sentados em um cenário de estúdio branco com plantas">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Rodrigo Botelho e Queila</span>
+                            <span class="foto-tags">Ensaio de estúdio</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="eventos">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Formatura Guarda Mirim">
+                            <img loading="lazy" src="midia/fotos/formatura-guarda-mirim-04-800.jpg" data-grande="midia/fotos/formatura-guarda-mirim-04.jpg"
+                                width="800" height="534" alt="Formando recebe o certificado no palco">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Formatura Guarda Mirim</span>
+                            <span class="foto-tags">Cobertura de eventos · Técnico em Administração 2023</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="estudio">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Rodrigo Matana">
+                            <img loading="lazy" src="midia/fotos/rodrigo-matana-02-800.jpg" data-grande="midia/fotos/rodrigo-matana-02.jpg"
+                                width="640" height="800" alt="Retrato colorido de homem sentado ao contrário em uma cadeira, de braços cruzados, em fundo cinza">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Rodrigo Matana</span>
+                            <span class="foto-tags">Ensaio de estúdio · Março de 2025</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="externo">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Rego · skate">
+                            <img loading="lazy" src="midia/fotos/skate-rego-02-800.jpg" data-grande="midia/fotos/skate-rego-02.jpg"
+                                width="534" height="800" alt="Reflexo de um skatista em uma poça d&#x27;água, de cabeça para baixo">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Rego · skate</span>
+                            <span class="foto-tags">Ensaio externo</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="externo">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Graciele e Trovão">
+                            <img loading="lazy" src="midia/fotos/graciele-trovao-04-800.jpg" data-grande="midia/fotos/graciele-trovao-04.jpg"
+                                width="534" height="800" alt="Homem de terno, de braços cruzados, posa na rua em frente a um prédio">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Graciele e Trovão</span>
+                            <span class="foto-tags">Ensaio externo · Junho de 2024</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="eventos">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Encontro SAEE">
+                            <img loading="lazy" src="midia/fotos/encontro-saee-03-800.jpg" data-grande="midia/fotos/encontro-saee-03.jpg"
+                                width="534" height="800" alt="Palestrante de pé no meio da plateia em auditório escuro">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Encontro SAEE</span>
+                            <span class="foto-tags">Cobertura de eventos</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="externo">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Graciele e Trovão">
+                            <img loading="lazy" src="midia/fotos/graciele-trovao-05-800.jpg" data-grande="midia/fotos/graciele-trovao-05.jpg"
+                                width="800" height="534" alt="Mulher e homem posam sob uma cobertura metálica, de braços cruzados">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Graciele e Trovão</span>
+                            <span class="foto-tags">Ensaio externo · Junho de 2024</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="estudio">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Rodrigo Matana">
+                            <img loading="lazy" src="midia/fotos/rodrigo-matana-04-800.jpg" data-grande="midia/fotos/rodrigo-matana-04.jpg"
+                                width="640" height="800" alt="Retrato em preto e branco de homem com a mão no queixo">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Rodrigo Matana</span>
+                            <span class="foto-tags">Ensaio de estúdio · Março de 2025</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="eventos">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Formatura Guarda Mirim">
+                            <img loading="lazy" src="midia/fotos/formatura-guarda-mirim-02-800.jpg" data-grande="midia/fotos/formatura-guarda-mirim-02.jpg"
+                                width="600" height="800" alt="Formanda de beca e capelo lê seu discurso ao microfone">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Formatura Guarda Mirim</span>
+                            <span class="foto-tags">Cobertura de eventos · Técnico em Administração 2023</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="foto-card" data-categorias="externo">
+                        <button class="foto-abrir" aria-label="Ampliar foto: Graciele e Trovão">
+                            <img loading="lazy" src="midia/fotos/graciele-trovao-06-800.jpg" data-grande="midia/fotos/graciele-trovao-06.jpg"
+                                width="534" height="800" alt="Mulher e homem posam em um saguão com teto de vidro">
+                        </button>
+                        <figcaption>
+                            <span class="foto-titulo">Graciele e Trovão</span>
+                            <span class="foto-tags">Ensaio externo · Junho de 2024</span>
+                        </figcaption>
+                    </figure>
                 </div>
 
-                <div class="galeria-secao">
-
-                    <h2>Eventos</h2>
-                    <div class="controles-galeria">
-                        <button class="prev">←</button>
-                        <button class="next">→</button>
-                    </div>
-                    <div class="gallery">
-                        <div class="gallery-item active">
-                            <img loading="eager"
-                                src="https://picsum.photos/800/600?random=5" alt="Eventos - Imagem 1">
-                        </div>
-                        <div class="gallery-item">
-                            <img loading="eager"
-                                src="https://picsum.photos/800/600?random=6" alt="Eventos - Imagem 2">
-                        </div>
-                    </div>
-                </div>
-                -->
             </div>
         </div>
     </section>
@@ -212,18 +434,130 @@
                     <h1 class="anonymous-pro-bold">Audiovisual</h1>
                 </div>
                 <div class="acoes-bottom">
-                    <a href="#Projetos" class="btn-proximo scrolly">Próximo</a>
+                    <a href="#OutrosProjetos" class="btn-proximo scrolly">Próximo</a>
                 </div>
             </div>
 
-            <div class="lado_direito noMeio spacado">
-                <h2>
-                    Site em construção. Logo os vídeos estarão disponíveis aqui.
-                </h2>
-                <h2>
-                    Veja algumas produções aqui: <a href="https://www.giovanisella.com.br" target="_blank">Giovani
-                        Sella</a>.
-                </h2>
+            <div class="lado_direito noInicio spacado">
+
+                <!-- Os vídeos ficam no YouTube, Google Drive e Instagram e só carregam ao clicar.
+                     Para adicionar: copie um .video-card e troque data-embed, capa, título e data-categorias
+                     (verticais, tv, documentarios, animacoes, aftermovies; separe por espaço se tiver mais de uma). -->
+                <div class="filtros" role="group" aria-label="Filtrar vídeos por categoria">
+                    <button class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+                    <button class="filtro" data-filtro="verticais" aria-pressed="false">Verticais</button>
+                    <button class="filtro" data-filtro="tv" aria-pressed="false">Para a TV</button>
+                    <button class="filtro" data-filtro="documentarios" aria-pressed="false">Documentários</button>
+                    <button class="filtro" data-filtro="animacoes" aria-pressed="false">Animações</button>
+                    <button class="filtro" data-filtro="aftermovies" aria-pressed="false">Aftermovies</button>
+                </div>
+
+                <div class="videos-grade videos-verticais">
+                    <article class="video-card" data-categorias="verticais">
+                        <div class="video-player" data-embed="https://drive.google.com/file/d/1APFE29oAVH0urT0ymLO6qZdxSClg_-jL/preview">
+                            <button class="video-capa" aria-label="Assistir: Gardepan">
+                                <img src="midia/videos/gardepan.jpg" alt="" loading="lazy">
+                                <span class="video-play" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <h3>Gardepan</h3>
+                        <p>Vertical</p>
+                    </article>
+                    <article class="video-card" data-categorias="verticais">
+                        <div class="video-player" data-embed="https://drive.google.com/file/d/1YuOtc1OsDzqgyTYq0rRDN3zuwhP5Rq7l/preview">
+                            <button class="video-capa" aria-label="Assistir: Casa Enedina Alves">
+                                <img src="midia/videos/casa-enedina-alves.jpg" alt="" loading="lazy">
+                                <span class="video-play" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <h3>Casa Enedina Alves</h3>
+                        <p>Vertical</p>
+                    </article>
+                    <article class="video-card" data-categorias="verticais">
+                        <div class="video-player" data-embed="https://www.instagram.com/reel/DfFn9XVIgEG/embed/">
+                            <button class="video-capa video-capa-textura textura3" aria-label="Assistir: IA nas empresas · Brotto Campelo Advogados">
+                                <span class="video-capa-marca" aria-hidden="true">Reel</span>
+                                <span class="video-play" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <h3>IA nas empresas · Brotto Campelo Advogados</h3>
+                        <p>Vertical · Instagram</p>
+                    </article>
+                </div>
+
+                <div class="videos-grade videos-horizontais">
+                    <article class="video-card" data-categorias="tv">
+                        <div class="video-player" data-embed="https://www.youtube-nocookie.com/embed/tV5n3aCOcqY?autoplay=1&amp;rel=0">
+                            <button class="video-capa" aria-label="Assistir: Panquecas divertidas">
+                                <img src="https://i.ytimg.com/vi/tV5n3aCOcqY/maxresdefault.jpg" alt="" loading="lazy">
+                                <span class="video-play" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <h3>Panquecas divertidas</h3>
+                        <p>Para a TV · Massa Pop TV</p>
+                    </article>
+                    <article class="video-card" data-categorias="tv">
+                        <div class="video-player" data-embed="https://www.youtube-nocookie.com/embed/5Az2Lb2ZF4k?autoplay=1&amp;rel=0">
+                            <button class="video-capa" aria-label="Assistir: Viagem no tempo: sebo reúne brinquedos que marcaram gerações">
+                                <img src="https://i.ytimg.com/vi/5Az2Lb2ZF4k/maxresdefault.jpg" alt="" loading="lazy">
+                                <span class="video-play" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <h3>Viagem no tempo: sebo reúne brinquedos que marcaram gerações</h3>
+                        <p>Para a TV · Massa Pop TV</p>
+                    </article>
+                    <article class="video-card" data-categorias="documentarios">
+                        <div class="video-player" data-embed="https://www.youtube-nocookie.com/embed/F4oJor5wMYM?autoplay=1&amp;rel=0">
+                            <button class="video-capa" aria-label="Assistir: Tristes tardes de domingo">
+                                <img src="https://i.ytimg.com/vi/F4oJor5wMYM/maxresdefault.jpg" alt="" loading="lazy">
+                                <span class="video-play" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <h3>Tristes tardes de domingo</h3>
+                        <p>Documentário · Instituto Vladimir Herzog</p>
+                    </article>
+                    <article class="video-card" data-categorias="documentarios animacoes">
+                        <div class="video-player" data-embed="https://www.youtube-nocookie.com/embed/TSeYGe8CGvY?autoplay=1&amp;rel=0">
+                            <button class="video-capa" aria-label="Assistir: Yemojá">
+                                <img src="https://i.ytimg.com/vi/TSeYGe8CGvY/maxresdefault.jpg" alt="" loading="lazy">
+                                <span class="video-play" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <h3>Yemojá</h3>
+                        <p>Documentário · Animação</p>
+                    </article>
+                    <article class="video-card" data-categorias="animacoes">
+                        <div class="video-player" data-embed="https://www.youtube-nocookie.com/embed/QJGRQ9ZvQ-E?autoplay=1&amp;rel=0">
+                            <button class="video-capa" aria-label="Assistir: Arte Valores Marista">
+                                <img src="https://i.ytimg.com/vi/QJGRQ9ZvQ-E/maxresdefault.jpg" alt="" loading="lazy">
+                                <span class="video-play" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <h3>Arte Valores Marista</h3>
+                        <p>Animação</p>
+                    </article>
+                    <article class="video-card" data-categorias="aftermovies">
+                        <div class="video-player" data-embed="https://www.youtube-nocookie.com/embed/FxQrlCbMvSU?autoplay=1&amp;rel=0">
+                            <button class="video-capa" aria-label="Assistir: Aftermovie SAEE · Marista Brasil">
+                                <img src="https://i.ytimg.com/vi/FxQrlCbMvSU/maxresdefault.jpg" alt="" loading="lazy">
+                                <span class="video-play" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <h3>Aftermovie SAEE · Marista Brasil</h3>
+                        <p>Aftermovie</p>
+                    </article>
+                    <article class="video-card" data-categorias="aftermovies">
+                        <div class="video-player" data-embed="https://www.youtube-nocookie.com/embed/6WzkiZPn_xY?autoplay=1&amp;rel=0">
+                            <button class="video-capa" aria-label="Assistir: Encontro Irmãos da Educação Básica · Marista Brasil">
+                                <img src="https://i.ytimg.com/vi/6WzkiZPn_xY/maxresdefault.jpg" alt="" loading="lazy">
+                                <span class="video-play" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <h3>Encontro Irmãos da Educação Básica · Marista Brasil</h3>
+                        <p>Aftermovie</p>
+                    </article>
+                </div>
+
             </div>
         </div>
     </section>
@@ -244,11 +578,14 @@
 
             <div class="lado_direito noMeio spacado">
                 <h2>
-                    Site em construção. Logo as demais produções estarão disponíveis aqui.
+                    Além de foto e vídeo, a Pererê também faz jornalismo, consultoria e desenvolvimento web.
                 </h2>
                 <h2>
-                    Veja algumas delas aqui: <a href="https://www.giovanisella.com.br" target="_blank">Giovani
-                        Sella</a>.
+                    Releases, roteiros, reportagens especiais, sites de portfólio e planejamento de campanhas: cada
+                    projeto é pensado sob medida.
+                </h2>
+                <h2>
+                    Tem um projeto em mente? <a href="#Contato">Fale com a gente</a>.
                 </h2>
             </div>
         </div>
@@ -263,21 +600,54 @@
                     <h1 class="anonymous-pro-bold">Contato</h1>
                 </div>
                 <div class="acoes-bottom">
-                    <a href="#inicio" class="btn-proximo scrolly">Próximo</a>
+                    <a href="#inicio" class="btn-proximo scrolly">Voltar ao início</a>
                 </div>
             </div>
 
             <div class="lado_direito noMeio spacado">
-                <h2>Contato: </h2>
-                <p>(43) 98827-2639</p>
-                <h2>Email:</h2>
-                <p>pererecriativa@gmail.com</p>
+                <div>
+                    <h2>Telefone e WhatsApp</h2>
+                    <p><a href="tel:+5543988272639">(43) 98827-2639</a></p>
+                </div>
+                <div>
+                    <h2>Email</h2>
+                    <p><a href="mailto:pererecriativa@gmail.com">pererecriativa@gmail.com</a></p>
+                </div>
+                <div>
+                    <h2>Instagram</h2>
+                    <p><a href="https://www.instagram.com/pererecriativa" target="_blank" rel="noopener">@pererecriativa</a></p>
+                </div>
+                <div class="acoes-contato">
+                    <a href="https://wa.me/5543988272639?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Perer%C3%AA%20Criativa!"
+                        class="btn-proximo" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+                    <a href="mailto:pererecriativa@gmail.com?subject=Or%C3%A7amento%20-%20Perer%C3%AA%20Criativa"
+                        class="btn-proximo btn-secundario">Enviar email</a>
+                </div>
             </div>
         </div>
 
     </section>
 
+    </main>
+
+    <!-- Foto ampliada -->
+    <dialog class="lightbox" aria-label="Foto ampliada">
+        <button class="lightbox-fechar" aria-label="Fechar">×</button>
+        <button class="lightbox-anterior" aria-label="Foto anterior">←</button>
+        <figure>
+            <img src="" alt="">
+            <figcaption></figcaption>
+        </figure>
+        <button class="lightbox-proxima" aria-label="Próxima foto">→</button>
+    </dialog>
+
+    <footer class="rodape">
+        <p>© 2026 Pererê Criativa · <a href="apresentacao.html">Apresentação</a></p>
+    </footer>
+
     <!--Script-->
-    <script src="/perere-script.js"></script>
+    <script src="perere-script.js"></script>
 
 </body>
+
+</html>

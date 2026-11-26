@@ -92,8 +92,11 @@
         color: #FFFFFF;
     }
 
+    :root {
+        --h1-tamanho: 1.6rem;
+    }
+
     h1.fonte1, h1.fonte2, h1.fonte3, h1.fonte4, h1.fonte5 {
-        font-size: 1.6rem;
         letter-spacing: 0rem;
     }
 
@@ -163,63 +166,72 @@
         gap: 1rem;
     }
 
-    /* ========== Galeria em Mobile ========== */
-    .galeria-secao {
-        width: 100%;
-        padding: 1.5rem 0;
-        margin-bottom: 2rem;
-        border-bottom: 2px solid var(--cor-primaria);
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1rem;
+    /* ========== Fotos em Mobile ========== */
+    .fotos-grade {
+        columns: 2 140px;
+        column-gap: 0.6rem;
     }
 
-    .galeria-secao h2 {
-        text-align: left;
-        margin-top: 0;
+    .foto-card {
+        margin-bottom: 0.6rem;
     }
 
-    /* Container da galeria */
-    .gallery {
-        width: 100%;
-        aspect-ratio: 16/9;
-        border-radius: 8px;
-        overflow: hidden;
-        background: #f0f0f0;
+    .lightbox[open] {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr auto;
     }
 
-    /* Imagem da galeria */
-    .gallery-item img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
+    .lightbox figure {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        padding: 4rem 0.5rem 0;
     }
 
-    /* Controles de galeria */
-    .controles-galeria {
+    .lightbox-anterior {
+        grid-row: 2;
+        justify-self: start;
+    }
+
+    .lightbox-proxima {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+    }
+
+    /* ========== Vídeos e Contato ========== */
+    /* verticais viram uma fileira que desliza para o lado */
+    .videos-verticais {
         display: flex;
-        justify-content: center;
-        gap: 1.5rem;
-        margin-top: 1rem;
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 0.5rem;
+    }
+
+    .videos-verticais .video-card {
+        flex: 0 0 70%;
+        scroll-snap-align: start;
+    }
+
+    .videos-verticais .video-card[hidden] {
+        display: none;
+    }
+
+    .video-card h3 {
+        font-size: 1rem;
+    }
+
+    .video-card p {
+        margin-bottom: 0;
+    }
+
+    .acoes-contato {
         width: 100%;
+        flex-direction: column;
     }
 
-    .controles-galeria button {
-        padding: 0.8rem 1.2rem;
-        font-size: 1.3rem;
-        border-radius: 6px;
-        transition: all 0.3s ease;
-        background-color: var(--cor-primaria);
-        color: white;
-        border: none;
-        cursor: pointer;
-        min-width: 50px;
-    }
-
-    .controles-galeria button:active {
-        transform: scale(0.95);
-        background-color: var(--cor-secundaria) ;
+    .acoes-contato .btn-proximo {
+        text-align: center;
     }
 
     /* ========== Seção Fotografia ========== */
@@ -304,9 +316,8 @@
         margin: 0.8rem 0;
     }
 
-    h1.fonte1, h1.fonte2, h1.fonte3, h1.fonte4, h1.fonte5 {
-        font-size: 1.4rem;
-        letter-spacing: 0rem;
+    :root {
+        --h1-tamanho: 1.4rem;
     }
 
     h2 {
@@ -336,27 +347,6 @@
 
     .espaco {
         height: 0.3rem;
-    }
-
-    /* ========== Galeria em telas pequenas ========== */
-    .galeria-secao {
-        padding: 1rem 0;
-        margin-bottom: 1.5rem;
-    }
-
-    .gallery {
-        aspect-ratio: 1;
-    }
-
-    .controles-galeria {
-        gap: 1rem;
-        margin-top: 0.8rem;
-    }
-
-    .controles-galeria button {
-        padding: 0.6rem 1rem;
-        font-size: 1.1rem;
-        min-width: 45px;
     }
 
 }

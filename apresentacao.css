@@ -1,0 +1,647 @@
+/* apresentacao.css - Slides da apresentação (usa cores e texturas de perere-style-home.css) */
+
+/* ========== Base ========== */
+
+html {
+    scroll-snap-type: none;
+}
+
+body.apresentacao-slides {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #000000;
+    font-family: var(--font-mono);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.slides {
+    position: fixed;
+    inset: 0;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+}
+
+.slide.ativo {
+    display: grid;
+}
+
+.passo-oculto {
+    visibility: hidden;
+}
+
+/* ========== Tipografia dos slides ========== */
+
+.titulo-slide {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5.2vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+}
+
+.titulo-escuro {
+    color: #000000;
+}
+
+.rotulo {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(0.85rem, 1.3vw, 1.2rem);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cor-primaria);
+}
+
+.rotulo-claro {
+    color: #FFFFFF;
+}
+
+/* letras do efeito "embaralhar": largura fixa, então trocar de fonte não mexe no layout */
+.palavra {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.letra {
+    display: inline-grid;
+    justify-items: center;
+}
+
+.letra > span {
+    grid-area: 1 / 1;
+    align-self: baseline;
+}
+
+/* a troca não ocupa altura (line-height 0), então a linha não cresce com fontes mais altas */
+.letra-troca {
+    line-height: 0;
+    visibility: hidden;
+}
+
+.letra.trocando .letra-base {
+    visibility: hidden;
+}
+
+.letra.trocando .letra-troca {
+    visibility: visible;
+}
+
+/* ========== Layout dividido (textura | branco), como no site ========== */
+
+.slide-capa,
+.slide-lista,
+.slide-contato {
+    grid-template-columns: 38% 1fr;
+}
+
+.slide-outros {
+    grid-template-columns: 1fr 42%;
+}
+
+.painel-textura {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 6vh 4vw 12vh;
+    text-align: right;
+}
+
+.painel-branco {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 3vh;
+    padding: 8vh 6vw 12vh;
+    background-color: #FFFFFF;
+}
+
+/* ========== 1. Capa ========== */
+
+.slide-capa .painel-branco {
+    align-items: center;
+    text-align: center;
+}
+
+.capa-logo {
+    width: min(70%, 620px);
+    height: auto;
+}
+
+.capa-resposta {
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.6vw, 4rem);
+    line-height: 1.1;
+    color: #000000;
+}
+
+/* ========== 2. Lista de serviços ========== */
+
+.lista-grande {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2vh;
+}
+
+.lista-grande li {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2vw;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 4vw, 4.4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #000000;
+}
+
+.lista-grande li span {
+    font-size: 0.4em;
+    color: var(--cor-primaria);
+}
+
+/* ========== 3. Fotos ========== */
+
+.slide-fotos,
+.slide-clientes {
+    grid-template-rows: auto 1fr;
+    padding: 7vh 5vw 12vh;
+}
+
+.polaroides {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3vw;
+}
+
+.polaroide {
+    flex: 0 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2vh;
+    padding: 1.2vh 1.2vh 1.8vh;
+    background: #FFFFFF;
+    box-shadow: 0 2vh 5vh rgba(0, 0, 0, 0.35);
+    transform: rotate(var(--giro, 0deg));
+    transition: transform 0.4s ease;
+}
+
+.polaroide:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.polaroide img {
+    display: block;
+    width: auto;
+    height: 52vh;
+    max-width: 28vw;
+    object-fit: cover;
+}
+
+/* a foto horizontal fica mais larga e um pouco mais baixa */
+.polaroide:last-child img {
+    height: 40vh;
+    max-width: 34vw;
+}
+
+.polaroide figcaption {
+    font-weight: 700;
+    font-size: clamp(0.9rem, 1.4vw, 1.3rem);
+    text-align: center;
+    color: #000000;
+}
+
+/* ========== 4. Vídeos ========== */
+
+.slide-videos {
+    grid-template-rows: auto 1fr;
+    padding: 7vh 4vw 12vh;
+    background-color: #0d0d0d;
+}
+
+.telas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: 2vw;
+}
+
+.tela {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5vh;
+}
+
+.tela video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    background: #000000;
+    border-bottom: 4px solid var(--cor-primaria);
+    border-radius: 6px 6px 0 0;
+}
+
+.tela figcaption {
+    font-size: clamp(0.8rem, 1.1vw, 1.1rem);
+    color: #bbbbbb;
+}
+
+.tela figcaption strong {
+    display: block;
+    font-size: clamp(1.1rem, 2vw, 2rem);
+    color: #FFFFFF;
+}
+
+/* ========== 5. Outros serviços ========== */
+
+.slide-outros .painel-branco {
+    justify-content: center;
+}
+
+.slide-outros .titulo-slide {
+    font-size: clamp(2rem, 4.4vw, 5rem);
+}
+
+.lista-media {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8vh;
+}
+
+.lista-media li {
+    padding-left: 1.2em;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.3vw, 2.4rem);
+    line-height: 1.25;
+    color: #000000;
+    position: relative;
+}
+
+.link-exemplo {
+    display: block;
+    font-size: 0.55em;
+    font-weight: 400;
+}
+
+.lista-media li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--cor-primaria);
+}
+
+.slide-outros .painel-textura {
+    justify-content: center;
+    align-items: center;
+    padding: 6vh 3vw 12vh;
+}
+
+.navegador {
+    display: block;
+    width: min(100%, 34vh);
+    overflow: hidden;
+    border-radius: 10px;
+    background: #FFFFFF;
+    box-shadow: 0 2vh 6vh rgba(0, 0, 0, 0.4);
+    text-decoration: none;
+    transform: rotate(var(--giro, 0deg));
+    transition: transform 0.4s ease;
+}
+
+.navegador:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.navegador-barra {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 10px;
+    background: #eeeeee;
+}
+
+.navegador-barra i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #cccccc;
+}
+
+.navegador-barra i:first-child {
+    background: var(--cor-primaria);
+}
+
+.navegador-barra b {
+    margin-left: 6px;
+    font-size: 0.75rem;
+    color: #333333;
+}
+
+.navegador img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ========== 6. Clientes ========== */
+
+.clientes {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5vh;
+}
+
+.cliente {
+    padding: 2.5vh 3vw;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 5.5vw, 6.5rem);
+    line-height: 1.05;
+    text-align: center;
+    color: #FFFFFF;
+    background: #000000;
+    box-shadow: 1.2vh 1.2vh 0 var(--cor-secundaria);
+    transform: rotate(var(--giro, 0deg));
+}
+
+/* ========== 7. Contato ========== */
+
+.contato-logo {
+    width: min(55%, 420px);
+    height: auto;
+}
+
+.contatos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5vh;
+}
+
+.contatos li {
+    display: flex;
+    flex-direction: column;
+}
+
+.contatos span {
+    font-weight: 700;
+    font-size: clamp(0.75rem, 1vw, 1rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #777777;
+}
+
+.contatos a {
+    font-weight: 700;
+    font-size: clamp(1.2rem, 2.6vw, 2.8rem);
+    color: var(--cor-primaria);
+    text-decoration: none;
+}
+
+.contatos a:hover {
+    text-decoration: underline;
+}
+
+/* ========== Controles ========== */
+
+.progresso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    gap: 4px;
+    padding: 8px;
+}
+
+/* "difference" inverte a cor conforme o fundo: aparece tanto no branco quanto no vermelho */
+.progresso {
+    mix-blend-mode: difference;
+}
+
+.progresso span {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.3);
+    transition: background-color 0.4s ease;
+}
+
+.progresso span.feito {
+    background: #FFFFFF;
+}
+
+.controles {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2vh 2vw;
+    pointer-events: none;
+}
+
+.controles-centro {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.75);
+    pointer-events: auto;
+}
+
+.controle {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 1rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #FFFFFF;
+    text-decoration: none;
+    background: rgba(0, 0, 0, 0.75);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    transition: background-color 0.2s ease;
+}
+
+.controles-centro .controle {
+    background: transparent;
+}
+
+.controle:hover {
+    background: var(--cor-primaria);
+}
+
+.controle:disabled {
+    opacity: 0.3;
+    background: transparent;
+    cursor: default;
+}
+
+.contador {
+    min-width: 5.5em;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-align: center;
+    color: #FFFFFF;
+}
+
+/* ========== Celular e telas em pé ========== */
+
+@media (max-width: 768px), (orientation: portrait) {
+
+    .slide-capa,
+    .slide-lista,
+    .slide-contato,
+    .slide-outros {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    /* no "Outros serviços" a textura vai para cima também */
+    .slide-outros .painel-textura {
+        grid-row: 1;
+    }
+
+    .painel-textura {
+        justify-content: flex-end;
+        align-items: flex-start;
+        min-height: 26vh;
+        padding: 7vh 6vw 3vh;
+        text-align: left;
+    }
+
+    .painel-branco {
+        justify-content: flex-start;
+        gap: 2.5vh;
+        padding: 4vh 6vw 12vh;
+    }
+
+    .titulo-slide {
+        font-size: clamp(1.9rem, 8.5vw, 3.5rem);
+    }
+
+    .capa-logo {
+        width: 80%;
+        margin-top: 4vh;
+    }
+
+    .capa-resposta {
+        font-size: clamp(1.5rem, 7vw, 2.6rem);
+    }
+
+    .lista-grande li {
+        font-size: clamp(1.4rem, 7vw, 2.6rem);
+    }
+
+    .slide-outros .painel-textura {
+        min-height: 0;
+        padding: 6vh 6vw 2vh;
+        align-items: center;
+    }
+
+    .navegador {
+        width: 62vw;
+    }
+
+    /* no celular mostra só o topo do print */
+    .navegador img {
+        height: 22vh;
+        object-fit: cover;
+        object-position: top;
+    }
+
+    .slide-outros .painel-branco {
+        padding-top: 2vh;
+        gap: 1.5vh;
+    }
+
+    .slide-outros .titulo-slide {
+        font-size: clamp(1.6rem, 7vw, 2.8rem);
+    }
+
+    .lista-media li {
+        font-size: clamp(1rem, 5vw, 1.6rem);
+    }
+
+    .polaroides {
+        flex-wrap: wrap;
+        gap: 4vw;
+        align-content: center;
+    }
+
+    .polaroide {
+        padding: 1vh 1vh 1.4vh;
+    }
+
+    .polaroide img,
+    .polaroide:last-child img {
+        height: auto;
+        width: 34vw;
+        max-width: none;
+        aspect-ratio: 4/5;
+    }
+
+    .polaroide:last-child img {
+        width: 56vw;
+        aspect-ratio: 3/2;
+    }
+
+    .telas {
+        grid-template-columns: 1fr;
+        align-content: center;
+        gap: 2.5vh;
+    }
+
+    .tela {
+        flex-direction: row;
+        align-items: center;
+        gap: 4vw;
+    }
+
+    .tela video {
+        width: 55%;
+        flex: none;
+    }
+
+    .contato-logo {
+        width: 60%;
+    }
+
+    .controle[href],
+    .controle[data-acao="tela-cheia"] {
+        padding: 0 0.8rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .polaroide,
+    .navegador {
+        transition: none;
+    }
+}

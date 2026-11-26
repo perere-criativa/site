@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação | Pererê Criativa</title>
+    <meta name="description" content="Apresentação da Pererê Criativa, produtora de foto, áudio, vídeo e web.">
+    <meta name="theme-color" content="#ff0000">
+    <link rel="canonical" href="https://pererecriativa.com.br/apresentacao.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Pererê Criativa">
+    <meta property="og:title" content="Apresentação | Pererê Criativa">
+    <meta property="og:description" content="Uma produtora de muitas coisas: foto, vídeo, animação, jornalismo e web.">
+    <meta property="og:url" content="https://pererecriativa.com.br/apresentacao.html">
+    <meta property="og:image" content="https://pererecriativa.com.br/midia/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="midia/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="midia/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="midia/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&family=Bangers&family=Barriecito&family=Geo:ital@0;1&family=Share+Tech&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="perere-style-home.css">
+    <link rel="stylesheet" href="apresentacao.css">
+</head>
+
+<body class="apresentacao-slides">
+
+    <!--
+        Apresentação em slides.
+        Navegação: setas, espaço, clique ou deslizar o dedo. F = tela cheia.
+        Cada <section class="slide"> é uma parada; elementos com data-passo="1", "2"…
+        aparecem em cliques extras dentro do mesmo slide.
+        data-entrada escolhe como cada elemento entra: subir, voar, escala, linha.
+        Títulos com a classe "embaralhar" trocam de fonte letra a letra (a identidade do site).
+    -->
+
+    <main class="slides">
+
+        <!-- 1. O que é -->
+        <section class="slide slide-capa" aria-label="O que é a Pererê Criativa?">
+            <div class="painel-textura textura1">
+                <h1 class="titulo-slide embaralhar" data-entrada="subir">O que é a Pererê Criativa?</h1>
+            </div>
+            <div class="painel-branco">
+                <img class="capa-logo" src="midia/logo.svg" alt="Pererê Criativa" width="496" height="327"
+                    data-entrada="escala">
+                <p class="capa-resposta embaralhar" data-passo="1" data-entrada="subir">
+                    Uma produtora de muitas coisas.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. Serviços regulares -->
+        <section class="slide slide-lista" aria-label="Serviços">
+            <div class="painel-textura textura2">
+                <h1 class="titulo-slide embaralhar" data-entrada="subir">Quais serviços prestamos?</h1>
+            </div>
+            <div class="painel-branco">
+                <p class="rotulo" data-entrada="subir">Regularmente</p>
+                <ol class="lista-grande">
+                    <li data-entrada="linha"><span>01</span>Fotografia</li>
+                    <li data-entrada="linha"><span>02</span>Aftermovies</li>
+                    <li data-entrada="linha"><span>03</span>Documentários</li>
+                    <li data-entrada="linha"><span>04</span>Edição</li>
+                    <li data-entrada="linha"><span>05</span>Animação e motion design</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 3. Fotografia -->
+        <section class="slide slide-fotos textura3" aria-label="Fotografia">
+            <p class="rotulo rotulo-claro" data-entrada="subir">Fotografia</p>
+            <div class="polaroides">
+                <figure class="polaroide" style="--giro: -5deg" data-entrada="voar">
+                    <img src="midia/fotos/regiane-ribeiro-01-800.jpg" width="640" height="800"
+                        alt="Mulher de camisa azul sorri sentada em uma cadeira de madeira em fundo cinza de estúdio">
+                    <figcaption>Ensaio de estúdio</figcaption>
+                </figure>
+                <figure class="polaroide" style="--giro: 3deg" data-entrada="voar">
+                    <img src="midia/fotos/skate-rego-04-800.jpg" width="534" height="800"
+                        alt="Skatista salta com o skate no ar em uma rua arborizada">
+                    <figcaption>Ensaio externo</figcaption>
+                </figure>
+                <figure class="polaroide" style="--giro: -2deg" data-entrada="voar">
+                    <img src="midia/fotos/formatura-guarda-mirim-03-800.jpg" width="800" height="534"
+                        alt="Turma de formandos de beca posa no palco">
+                    <figcaption>Formatura</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 4. Vídeo -->
+        <section class="slide slide-videos" aria-label="Audiovisual">
+            <p class="rotulo" data-entrada="subir">Audiovisual</p>
+            <div class="telas">
+                <figure class="tela" data-entrada="escala">
+                    <video src="midia/apresentacao/aftermovie-saee.mp4" poster="midia/apresentacao/aftermovie-saee.jpg"
+                        muted loop playsinline preload="metadata" width="1280" height="720"
+                        aria-label="Trecho do aftermovie do Encontro SAEE"></video>
+                    <figcaption><strong>Aftermovie</strong> Encontro SAEE · Marista Brasil</figcaption>
+                </figure>
+                <figure class="tela" data-entrada="escala">
+                    <video src="midia/apresentacao/yemoja.mp4" poster="midia/apresentacao/yemoja.jpg"
+                        muted loop playsinline preload="metadata" width="1280" height="720"
+                        aria-label="Trecho da animação Yemojá"></video>
+                    <figcaption><strong>Animação</strong> Yemojá</figcaption>
+                </figure>
+                <figure class="tela" data-entrada="escala">
+                    <video src="midia/apresentacao/arte-valores-marista.mp4"
+                        poster="midia/apresentacao/arte-valores-marista.jpg"
+                        muted loop playsinline preload="metadata" width="1280" height="720"
+                        aria-label="Trecho do motion design Arte Valores Marista"></video>
+                    <figcaption><strong>Motion design</strong> Arte Valores Marista</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 5. Serviços eventuais -->
+        <section class="slide slide-outros" aria-label="Outros serviços">
+            <div class="painel-branco">
+                <h1 class="titulo-slide titulo-escuro embaralhar" data-entrada="subir">Outros serviços que prestamos</h1>
+                <p class="rotulo" data-entrada="subir">Eventualmente</p>
+                <ul class="lista-media">
+                    <li data-entrada="linha">VTs para TV</li>
+                    <li data-entrada="linha">Roteiros</li>
+                    <li data-entrada="linha">Planos de projetos documentais</li>
+                    <li data-entrada="linha">Desenvolvimento web
+                        <a class="link-exemplo" href="https://comovotacuritiba.com.br" target="_blank"
+                            rel="noopener">comovotacuritiba.com.br</a></li>
+                </ul>
+            </div>
+            <div class="painel-textura textura4">
+                <a class="navegador" href="https://comovotacuritiba.com.br" target="_blank" rel="noopener"
+                    data-entrada="voar" style="--giro: 3deg">
+                    <span class="navegador-barra"><i></i><i></i><i></i><b>comovotacuritiba.com.br</b></span>
+                    <img src="midia/apresentacao/comovotacuritiba.jpg" width="640" height="1006"
+                        alt="Mapa de Curitiba por bairro do site Como Vota Curitiba">
+                </a>
+            </div>
+        </section>
+
+        <!-- 6. Clientes -->
+        <section class="slide slide-clientes textura5" aria-label="Clientes recorrentes">
+            <p class="rotulo rotulo-claro" data-entrada="subir">Principais clientes recorrentes</p>
+            <div class="clientes">
+                <p class="cliente embaralhar" style="--giro: -2deg" data-entrada="voar">Marista Brasil</p>
+                <p class="cliente embaralhar" style="--giro: 1.5deg" data-entrada="voar">Brotto Campelo Advogados</p>
+            </div>
+        </section>
+
+        <!-- 7. Contatos -->
+        <section class="slide slide-contato" aria-label="Contatos">
+            <div class="painel-textura textura1">
+                <h1 class="titulo-slide embaralhar" data-entrada="subir">Contatos</h1>
+            </div>
+            <div class="painel-branco">
+                <img class="contato-logo" src="midia/logo.svg" alt="Pererê Criativa" width="496" height="327"
+                    data-entrada="escala">
+                <ul class="contatos">
+                    <li data-entrada="linha"><span>WhatsApp</span><a href="https://wa.me/5543988272639">(43) 98827-2639</a></li>
+                    <li data-entrada="linha"><span>Email</span><a href="mailto:pererecriativa@gmail.com">pererecriativa@gmail.com</a></li>
+                    <li data-entrada="linha"><span>Instagram</span><a href="https://www.instagram.com/pererecriativa" target="_blank" rel="noopener">@pererecriativa</a></li>
+                    <li data-entrada="linha"><span>Site</span><a href="./">pererecriativa.com.br</a></li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Controles -->
+    <div class="progresso" aria-hidden="true"></div>
+    <nav class="controles" aria-label="Controles da apresentação">
+        <a class="controle" href="./" aria-label="Voltar ao site">← Site</a>
+        <div class="controles-centro">
+            <button class="controle" data-acao="voltar" aria-label="Anterior">←</button>
+            <span class="contador" aria-live="polite">01 / 07</span>
+            <button class="controle" data-acao="avancar" aria-label="Próximo">→</button>
+        </div>
+        <button class="controle" data-acao="tela-cheia" aria-label="Tela cheia">⛶</button>
+    </nav>
+
+    <script src="apresentacao.js"></script>
+
+</body>
+
+</html>

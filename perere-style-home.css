@@ -7,6 +7,8 @@
 
     /* Tipografia */
     --font-mono: "Anonymous Pro", monospace;
+    /* Tamanho dos h1 animados: encolhe com a tela para palavras longas caberem na coluna */
+    --h1-tamanho: clamp(1.8rem, 2.4vw, 4rem);
 }
 
 /* ========== Reset e Base ========== */
@@ -115,42 +117,42 @@ p {
 
 /* Variações de fonte para h1 sincronizadas com texturas */
 h1.fonte1 {
-    font-size: 4rem;
+    font-size: calc(var(--h1-tamanho) * var(--escala-fonte1, 1));
     font-weight: 700;
-    letter-spacing: -0.25rem;
-    line-height: 1.2;
+    letter-spacing: -0.04em;
+    line-height: calc(var(--h1-tamanho) * 1.2);
 }
 
 h1.fonte2 {
     font-family: "Barriecito", system-ui;
-    font-size: 4rem;
+    font-size: calc(var(--h1-tamanho) * var(--escala-fonte2, 1));
     font-weight: 700;
-    letter-spacing: 0.4rem;
-    line-height: 1.2;
+    letter-spacing: 0.06em;
+    line-height: calc(var(--h1-tamanho) * 1.2);
 }
 
 h1.fonte3 {
     font-family: "Bangers", system-ui;
-    font-size: 4rem;
+    font-size: calc(var(--h1-tamanho) * var(--escala-fonte3, 1));
     font-weight: 700;
-    letter-spacing: 0.6rem;
-    line-height: 1.2;
+    letter-spacing: 0.09em;
+    line-height: calc(var(--h1-tamanho) * 1.2);
 }
 
 h1.fonte4 {
     font-family: "Share Tech", sans-serif;
-    font-size: 4rem;
+    font-size: calc(var(--h1-tamanho) * var(--escala-fonte4, 1));
     font-weight: 700;
-    letter-spacing: 0.5rem;
-    line-height: 1.2;
+    letter-spacing: 0.08em;
+    line-height: calc(var(--h1-tamanho) * 1.2);
 }
 
 h1.fonte5 {
     font-family: "Geo", sans-serif;
-    font-size: 4rem;
+    font-size: calc(var(--h1-tamanho) * var(--escala-fonte5, 1));
     font-weight: 700;
-    letter-spacing: 0.5rem;
-    line-height: 1.2;
+    letter-spacing: 0.08em;
+    line-height: calc(var(--h1-tamanho) * 1.2);
     font-style: italic;
 }
 
@@ -222,6 +224,12 @@ h1.fonte5 {
     max-width: 100%;
     width: 100%;
     overflow: hidden;
+}
+
+/* linhas fixadas pelo script (estabilizarTitulos): não quebram de novo ao trocar de fonte */
+.texto_esquerdo h1 .linha {
+    display: block;
+    white-space: nowrap;
 }
 
 .texto_esquerdo h1 {
@@ -374,108 +382,145 @@ h1.fonte5 {
         repeating-linear-gradient(45deg, var(--c1) -12.5% 12.5%, var(--c2) 0 37.5%) 0 0/var(--s) var(--s);
 }
 
-/* ========== GALERIA ========== */
+/* ========== GRADE DE FOTOS ========== */
 
-.galeria-secao {
+/* colunas no estilo "mosaico": cada foto mantém sua proporção */
+.fotos-grade {
+    width: 100%;
+    columns: 3 220px;
+    column-gap: 1rem;
+}
+
+.foto-card {
+    position: relative;
+    margin-bottom: 1rem;
+    break-inside: avoid;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.foto-abrir {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.foto-abrir img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s ease;
+}
+
+.foto-abrir:hover img {
+    transform: scale(1.03);
+}
+
+.foto-card figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 3rem;
-    border-bottom: 2px solid var(--cor-primaria);
-    padding-bottom: 2rem;
+    padding: 2rem 0.75rem 0.6rem;
+    font-family: var(--font-mono);
+    color: #FFFFFF;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+    pointer-events: none;
 }
 
-.galeria-secao:last-child {
-    border-bottom: none;
+.foto-titulo {
+    font-weight: 700;
+    font-size: 0.95rem;
 }
 
-.galeria-secao h2 {
-    color: var(--cor-primaria);
+.foto-tags {
+    font-size: 0.8rem;
+    opacity: 0.85;
 }
 
-/* seção da galeria com botões aos lados */
+/* ========== Foto ampliada (lightbox) ========== */
 
-.galeria-secao {
+.lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.92);
+}
+
+.lightbox[open] {
     display: grid;
     grid-template-columns: auto 1fr auto;
-    grid-template-rows: auto 1fr;
     align-items: center;
-    gap: 1rem;
 }
 
-.galeria-secao h2 {
-    grid-column: 1 / -1;
+.lightbox::backdrop {
+    background: transparent;
 }
 
-/* controles */
-
-.controles-galeria {
-    display: contents;
-}
-
-.controles-galeria button {
-    background: var(--cor-primaria);
-    color: white;
-    border: none;
-    padding: 0.5rem 1rem;
-    cursor: pointer;
-    border-radius: 4px;
-    font-size: 1.5rem;
+.lightbox figure {
+    grid-column: 2;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    gap: 0.75rem;
+    max-height: 100vh;
+    padding: 2rem 0;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: calc(100vh - 6rem);
+    object-fit: contain;
+}
+
+.lightbox figcaption {
+    font-family: var(--font-mono);
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.lightbox button {
     width: 50px;
     height: 50px;
+    margin: 1rem;
+    font-size: 1.5rem;
+    color: #FFFFFF;
+    background: var(--cor-primaria);
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
 }
 
-.controles-galeria button:hover {
+.lightbox button:hover {
     background: var(--cor-secundaria);
 }
 
-.prev {
-    grid-column: 1;
-    grid-row: 2;
-}
-
-.next {
-    grid-column: 3;
-    grid-row: 2;
-}
-
-/* container da galeria */
-
-.gallery {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4/3;
-    overflow: hidden;
-    border-radius: 6px;
-    grid-column: 2;
-    grid-row: 2;
-}
-
-/* cada imagem */
-
-.gallery-item {
+.lightbox-fechar {
     position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    will-change: opacity;
+    top: 0;
+    right: 0;
 }
 
-.gallery-item.active {
-    opacity: 1;
-    position: relative;
+.lightbox-anterior {
+    grid-column: 1;
 }
 
-/* imagem */
+.lightbox-proxima {
+    grid-column: 3;
+}
 
-.gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 6px;
+.lightbox.sozinha .lightbox-anterior,
+.lightbox.sozinha .lightbox-proxima {
+    visibility: hidden;
 }
 
 /* ========== Seção Fotografia Expandida ========== */
@@ -493,4 +538,258 @@ h1.fonte5 {
 #Fotografia .lado_direito {
     height: auto;
     min-height: 100%;
+}
+
+/* ========== Vídeos (Audiovisual) ========== */
+
+/* filtros por categoria (usados em Fotografia e Audiovisual) */
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filtros[hidden] {
+    display: none;
+}
+
+.filtro {
+    padding: 0.5rem 1rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--cor-primaria);
+    background-color: #FFFFFF;
+    border: 2px solid var(--cor-primaria);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filtro:hover,
+.filtro[aria-pressed="true"] {
+    background-color: var(--cor-primaria);
+    color: #FFFFFF;
+}
+
+/* grades: horizontais em 2 colunas, verticais em 3 */
+
+.videos-grade {
+    display: grid;
+    gap: 2rem 1.5rem;
+    width: 100%;
+}
+
+.videos-horizontais {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+
+.videos-verticais {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    max-width: 840px;
+}
+
+.videos-grade:not(:has(.video-card:not([hidden]):not(.fora-da-pagina))) {
+    display: none;
+}
+
+.video-card h3 {
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    color: #000000;
+}
+
+.video-card p {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--cor-secundaria);
+}
+
+/* player: capa clicável que vira iframe */
+
+.video-player {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border-radius: 6px;
+    background-color: #000000;
+}
+
+.videos-verticais .video-player {
+    aspect-ratio: 9/16;
+}
+
+.video-player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* embed do Instagram tem cabeçalho e rodapé próprios: precisa de mais altura */
+.video-player-instagram {
+    aspect-ratio: 9/19;
+    background-color: #FFFFFF;
+}
+
+.video-capa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+}
+
+.video-capa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.video-capa:hover img {
+    transform: scale(1.04);
+}
+
+.video-capa-marca {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    font-family: "Bangers", system-ui;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: #FFFFFF;
+}
+
+/* botão de play */
+.video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 64px;
+    height: 64px;
+    transform: translate(-50%, -50%);
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+    background-color: var(--cor-primaria);
+    transition: transform 0.3s ease;
+}
+
+.video-play::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    transform: translate(-50%, -50%);
+    border-style: solid;
+    border-width: 11px 0 11px 18px;
+    border-color: transparent transparent transparent #FFFFFF;
+}
+
+.video-capa:hover .video-play {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* ========== Paginação (Fotografia e Audiovisual) ========== */
+
+.fora-da-pagina {
+    display: none !important;
+}
+
+.paginacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.paginacao[hidden] {
+    display: none;
+}
+
+.pag-status {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+.paginacao .filtro:disabled {
+    opacity: 0.35;
+    cursor: default;
+    background-color: #FFFFFF;
+    color: var(--cor-primaria);
+}
+
+/* ========== Contato ========== */
+
+.acoes-contato {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.btn-proximo.btn-secundario {
+    background-color: #FFFFFF;
+    color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+}
+
+.btn-proximo.btn-secundario:hover {
+    background-color: var(--cor-primaria);
+    color: #FFFFFF;
+}
+
+/* ========== Rodapé ========== */
+
+.rodape {
+    padding: 1.5rem 5%;
+    background-color: #000000;
+    text-align: center;
+}
+
+.rodape p {
+    color: #FFFFFF;
+    font-size: 0.9rem;
+}
+
+.rodape a {
+    color: #FFFFFF;
+}
+
+.rodape a:hover {
+    color: var(--cor-primaria);
+}
+
+
+/* ========== Acessibilidade ========== */
+
+a:focus-visible,
+button:focus-visible,
+video:focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: 3px;
+}
+
+.lado_esquerdo a:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
 }
