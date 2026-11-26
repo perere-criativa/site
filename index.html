@@ -34,11 +34,26 @@
         rel="stylesheet">
 
 
-    <link rel="stylesheet" href="perere-style-home.css">
-    <link rel="stylesheet" href="perere-style-mobile.css">
+    <link rel="stylesheet" href="perere-style-home.css?v=3">
+    <link rel="stylesheet" href="perere-style-mobile.css?v=3">
 </head>
 
 <body>
+
+    <!-- Barra do topo com menu (só no celular) -->
+    <header class="topo-mobile">
+        <a href="#inicio" class="topo-logo"><img src="midia/logo.svg" alt="Pererê Criativa" width="496" height="327"></a>
+        <button class="topo-botao" aria-expanded="false" aria-controls="menu-mobile">Menu</button>
+        <nav id="menu-mobile" class="topo-menu" aria-label="Seções" hidden>
+            <a href="#Sobre">Sobre</a>
+            <a href="#Serviços">Serviços</a>
+            <a href="#Fotografia">Fotografia</a>
+            <a href="#Audiovisual">Audiovisual</a>
+            <a href="#OutrosProjetos">Outros projetos</a>
+            <a href="#Contato">Contato</a>
+            <a href="apresentacao.html">Apresentação</a>
+        </nav>
+    </header>
 
     <!-- Elemento fixo com texturas -->
     <div id="textura-fixa" aria-hidden="true"></div>
@@ -646,7 +661,7 @@
     </footer>
 
     <!--Script-->
-    <script src="perere-script.js"></script>
+    <script src="perere-script.js?v=3"></script>
 
 </body>
 

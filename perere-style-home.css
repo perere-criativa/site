@@ -156,6 +156,11 @@ h1.fonte5 {
     font-style: italic;
 }
 
+/* barra do topo com menu: só aparece no celular (perere-style-mobile.css) */
+.topo-mobile {
+    display: none;
+}
+
 /* ========== Layout Geral ========== */
 /* Container de seções */
 .inicio,

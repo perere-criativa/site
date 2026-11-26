@@ -360,3 +360,21 @@ window.addEventListener("resize", () => {
     timerPaginas = setTimeout(() => galerias.forEach(paginar), 200);
 });
 document.fonts.ready.then(() => galerias.forEach(paginar));
+
+/**
+ * Menu do celular: abre e fecha a lista de seções; fecha ao escolher uma
+ */
+const botaoMenu = document.querySelector(".topo-botao");
+const menuMobile = document.getElementById("menu-mobile");
+
+function abrirMenu(abrir) {
+    menuMobile.hidden = !abrir;
+    botaoMenu.setAttribute("aria-expanded", String(abrir));
+    botaoMenu.textContent = abrir ? "Fechar" : "Menu";
+}
+
+botaoMenu.addEventListener("click", () => abrirMenu(menuMobile.hidden));
+menuMobile.querySelectorAll("a").forEach(link => link.addEventListener("click", () => abrirMenu(false)));
+document.addEventListener("keydown", evento => {
+    if (evento.key === "Escape" && !menuMobile.hidden) abrirMenu(false);
+});
