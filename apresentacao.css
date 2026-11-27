@@ -180,7 +180,7 @@ body.apresentacao-slides {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 3vw;
+    gap: 2vw;
 }
 
 .polaroide {
@@ -202,15 +202,15 @@ body.apresentacao-slides {
 .polaroide img {
     display: block;
     width: auto;
-    height: 52vh;
-    max-width: 28vw;
+    height: 40vh;
+    max-width: 19vw;
     object-fit: cover;
 }
 
-/* a foto horizontal fica mais larga e um pouco mais baixa */
-.polaroide:last-child img {
-    height: 40vh;
-    max-width: 34vw;
+/* as fotos horizontais ficam mais largas e um pouco mais baixas */
+.polaroide-deitada img {
+    height: 28vh;
+    max-width: 22vw;
 }
 
 .polaroide figcaption {
@@ -230,9 +230,10 @@ body.apresentacao-slides {
 
 .telas {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    align-items: center;
-    gap: 2vw;
+    grid-template-columns: repeat(2, min(34vw, 50vh));
+    justify-content: center;
+    align-content: center;
+    gap: 3vh 3vw;
 }
 
 .tela {
@@ -512,7 +513,15 @@ body.apresentacao-slides {
 
 /* ========== Celular e telas em pé ========== */
 
+/* margens dos elementos medidas numa tela de story (1080 × 1920):
+   150 px nas laterais, 250 px em cima e 420 px embaixo; os fundos continuam indo até a borda */
 @media (max-width: 768px), (orientation: portrait) {
+
+    :root {
+        --margem-lado: calc(100vw * 150 / 1080);
+        --margem-topo: calc(100vh * 250 / 1920);
+        --margem-base: calc(100vh * 420 / 1920);
+    }
 
     .slide-capa,
     .slide-lista,
@@ -530,91 +539,111 @@ body.apresentacao-slides {
     .painel-textura {
         justify-content: flex-end;
         align-items: flex-start;
-        min-height: 26vh;
-        padding: 7vh 6vw 3vh;
+        min-height: 30vh;
+        padding: var(--margem-topo) var(--margem-lado) 3vh;
         text-align: left;
     }
 
     .painel-branco {
         justify-content: flex-start;
         gap: 2.5vh;
-        padding: 4vh 6vw 12vh;
+        padding: 4vh var(--margem-lado) var(--margem-base);
     }
 
     .titulo-slide {
-        font-size: clamp(1.9rem, 8.5vw, 3.5rem);
+        font-size: clamp(1.6rem, 7.5vw, 3.2rem);
     }
 
     .capa-logo {
-        width: 80%;
-        margin-top: 4vh;
+        width: 100%;
+        margin-top: 2vh;
     }
 
     .capa-resposta {
-        font-size: clamp(1.5rem, 7vw, 2.6rem);
+        font-size: clamp(1.3rem, 6vw, 2.4rem);
     }
 
     .lista-grande li {
-        font-size: clamp(1.4rem, 7vw, 2.6rem);
+        font-size: clamp(1.2rem, 6vw, 2.4rem);
     }
 
     .slide-outros .painel-textura {
         min-height: 0;
-        padding: 6vh 6vw 2vh;
+        padding: var(--margem-topo) var(--margem-lado) 2vh;
         align-items: center;
     }
 
     .navegador {
-        width: 62vw;
+        width: 100%;
     }
 
     /* no celular mostra só o topo do print */
     .navegador img {
-        height: 22vh;
+        height: 16vh;
         object-fit: cover;
         object-position: top;
     }
 
     .slide-outros .painel-branco {
-        padding-top: 2vh;
-        gap: 1.5vh;
+        padding-top: 2.5vh;
+        gap: 1.2vh;
     }
 
     .slide-outros .titulo-slide {
-        font-size: clamp(1.6rem, 7vw, 2.8rem);
+        font-size: clamp(1.3rem, 6vw, 2.6rem);
     }
 
     .lista-media li {
-        font-size: clamp(1rem, 5vw, 1.6rem);
+        font-size: clamp(0.95rem, 4.4vw, 1.6rem);
     }
 
+    .slide-fotos,
+    .slide-clientes,
+    .slide-videos {
+        gap: 3vh;
+        padding: var(--margem-topo) var(--margem-lado) var(--margem-base);
+    }
+
+    /* fotos em duas colunas: as de pé em cima, as deitadas embaixo */
     .polaroides {
-        flex-wrap: wrap;
-        gap: 4vw;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3vh 4vw;
         align-content: center;
+        align-items: center;
     }
 
     .polaroide {
-        padding: 1vh 1vh 1.4vh;
+        padding: 0.8vh 0.8vh 1.2vh;
+        gap: 0.8vh;
     }
 
     .polaroide img,
-    .polaroide:last-child img {
+    .polaroide-deitada img {
+        width: 100%;
         height: auto;
-        width: 34vw;
         max-width: none;
         aspect-ratio: 4/5;
     }
 
-    .polaroide:last-child img {
-        width: 56vw;
+    .polaroide-deitada img {
         aspect-ratio: 3/2;
     }
 
+    .polaroide figcaption {
+        font-size: clamp(0.65rem, 3vw, 1rem);
+    }
+
+    .cliente {
+        font-size: clamp(1.4rem, 8vw, 3rem);
+        padding: 2vh 5vw;
+    }
+
+    /* vídeos um embaixo do outro, com a legenda ao lado */
     .telas {
         grid-template-columns: 1fr;
         align-content: center;
-        gap: 2.5vh;
+        gap: 2vh;
     }
 
     .tela {
@@ -628,8 +657,25 @@ body.apresentacao-slides {
         flex: none;
     }
 
+    .tela figcaption {
+        font-size: clamp(0.7rem, 3vw, 1rem);
+    }
+
+    .tela figcaption strong {
+        font-size: clamp(0.85rem, 4vw, 1.4rem);
+    }
+
     .contato-logo {
-        width: 60%;
+        width: 75%;
+    }
+
+    .contatos {
+        gap: 1.8vh;
+    }
+
+    .contatos a {
+        font-size: clamp(0.9rem, 4.6vw, 1.8rem);
+        overflow-wrap: anywhere;
     }
 
     .controle[href],
